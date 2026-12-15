@@ -142,17 +142,39 @@ RSpec.describe Racecar::Config do
       expect(config.fetch_messages).to eq 10
     end
 
+    it "sets the socket_timeout to the one defined on the consumer class" do
+      consumer_class.socket_timeout = 90
+
+      config.load_consumer_class(consumer_class)
+
+      expect(config.socket_timeout).to eq 90
+    end
+
+    it "allows a consumer class to wait longer than the default socket_timeout" do
+      consumer_class.max_wait_time = 60
+      consumer_class.socket_timeout = 90
+      config.brokers = ["a"]
+      config.client_id = "x"
+
+      config.load_consumer_class(consumer_class)
+
+      expect { config.validate! }.not_to raise_exception
+    end
+
     it "doesn't override existing values if the consumer hasn't specified anything" do
       consumer_class.max_wait_time = nil
       consumer_class.group_id = nil
       consumer_class.fetch_messages = nil
+      consumer_class.socket_timeout = nil
 
       config.max_wait_time = 10
+      config.socket_timeout = 20
       config.group_id = "cats"
       config.fetch_messages = 100
       config.load_consumer_class(consumer_class)
 
       expect(config.max_wait_time).to eq 10
+      expect(config.socket_timeout).to eq 20
       expect(config.group_id).to eq "cats"
       expect(config.fetch_messages).to eq 100
     end
