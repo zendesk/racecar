@@ -7,7 +7,7 @@ module Racecar
     Subscription = Struct.new(:topic, :start_from_beginning, :max_bytes_per_partition, :additional_config)
 
     class << self
-      attr_accessor :max_wait_time
+      attr_accessor :max_wait_time, :socket_timeout
       attr_accessor :group_id
       attr_accessor :producer, :consumer, :parallel_workers, :fetch_messages
 

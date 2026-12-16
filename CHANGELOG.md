@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+* Allow `socket_timeout` to be set on the consumer class, so a consumer can use a
+  `max_wait_time` longer than the global `socket_timeout`.
+
 ## 2.13.0
 
 * Fix `ConsumerSet#pause` raising `NameError` when `OpenStruct` is not loaded by
